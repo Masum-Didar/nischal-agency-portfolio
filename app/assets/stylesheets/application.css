@@ -1,0 +1,43 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+html { scroll-behavior: smooth; }
+
+/* Default: Hide mobile elements on big screens */
+.Hamburger-button {
+    display: none;
+}
+.mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%; /* Positions it directly below the nav */
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: rgba(0, 0, 0, 0.95);
+    border: 1px solid #1f2937; /* border-gray-800 */
+    border-radius: 1rem;
+    margin-top: 1rem;
+    padding: 2rem;
+}
+
+/* Screen sizes smaller than 992px */
+@media (max-width: 992px) {
+    .desktop-menu {
+        display: none !important; /* Force hide Tailwind classes */
+    }
+    .Hamburger-button {
+        display: flex !important;
+    }
+    /* We control visibility via the 'hidden' class toggled by JS */
+    .mobile-menu.active {
+        display: flex;
+    }
+}

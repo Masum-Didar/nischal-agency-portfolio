@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@config "../../config/tailwind.config.js";
+
+/* 1. Configuration (The new way for Tailwind v4) */
+@theme {
+    --color-monex-dark: #05070a;
+    --color-monex-blue: #2563eb;
+    --color-monex-accent: #1e293b;
+
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* 2. Base Styles */
+@layer base {
+    body {
+        background-color: var(--color-monex-dark);
+        color: white;
+        -webkit-font-smoothing: antialiased;
+
+        /* The vertical grid lines from the design */
+        background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 20% 100%;
+    }
+}
+
+/* 3. Custom Utility Classes for the Design */
+@layer utilities {
+    .glow-bg {
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, rgba(5, 7, 10, 0) 70%);
+        border-radius: 50%;
+        z-index: -1;
+        filter: blur(60px);
+        pointer-events: none;
+    }
+}
